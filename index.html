@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="ALA’A MAX STUDIO — تجهيز الفيديو محلياً قبل النشر مع الحفاظ على مسارات الصوت والفيديو دون إعادة ترميز عند التوافق.">
+  <title>ALA’A MAX STUDIO</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="./" aria-label="ALA'A MAX STUDIO">
+      <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 44 40H4L24 4Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="m24 16 11 20H13l11-20Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="29" r="3" fill="currentColor"/></svg></span>
+      <span><b>ALA’A MAX</b><small>ULTIMATE VIDEO STUDIO</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="local-pill"><i></i> معالجة محلية</span>
+      <button id="installBtn" class="ghost-btn" hidden>تثبيت التطبيق</button>
+      <button id="langBtn" class="ghost-btn" type="button" aria-label="Switch language">EN</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> VIDEO PREPARATION WORKSPACE</div>
+      <h1>جهّز فيديوك.<br><em>حافظ على الأصل.</em></h1>
+      <p class="hero-copy">أداة لتجهيز ملفات الفيديو قبل رفعها إلى TikTok والمنصات الأخرى. عند توافق الحاوية والترميزات، تُنقل مسارات الفيديو والصوت دون إعادة ضغط.</p>
+      <div class="hero-tags"><span>4K READY</span><span>60 FPS</span><span>HEVC / H.264</span><span>NO SERVER UPLOAD</span></div>
+    </section>
+
+    <section class="workspace panel">
+      <div class="section-head">
+        <div><span class="step">01 / SELECT</span><h2>اختر الفيديو</h2><p>يتم اختيار الملف وقراءته داخل متصفحك.</p></div>
+        <span class="privacy"><svg viewBox="0 0 20 20"><path d="M10 2 4 4v5c0 4 2.5 7 6 9 3.5-2 6-5 6-9V4l-6-2Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m7 10 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg> ملفاتك لا تُرفع إلى خادم</span>
+      </div>
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <input id="fileInput" type="file" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v,.mkv,.webm">
+        <span class="upload-icon"><svg viewBox="0 0 48 48"><path d="M24 32V8m0 0-9 9m9-9 9 9M8 30v9a3 3 0 0 0 3 3h26a3 3 0 0 0 3-3v-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <b>اضغط لاختيار الفيديو أو اسحبه هنا</b>
+        <span class="drop-sub">يدعم MP4 وMOV وM4V — يُفضّل استخدام Safari محدّث</span>
+        <span class="choose-btn">اختيار ملف من الجهاز</span>
+      </label>
+
+      <div id="fileCard" class="file-card" hidden>
+        <div class="file-symbol">▶</div>
+        <div class="file-meta"><b id="fileName">video.mov</b><span id="fileSize">—</span></div>
+        <button id="removeFile" class="icon-btn" type="button" aria-label="إزالة الملف">×</button>
+      </div>
+
+      <div id="analysis" class="analysis" hidden>
+        <div class="section-head compact"><div><span class="step">02 / INSPECT</span><h2>معلومات الفيديو</h2></div><span id="probeStatus" class="status">بانتظار الفحص</span></div>
+        <div class="spec-grid">
+          <div class="spec"><span>الدقة</span><b id="resolution">—</b></div>
+          <div class="spec"><span>معدل الإطارات</span><b id="fps">—</b></div>
+          <div class="spec"><span>ترميز الفيديو</span><b id="codec">—</b></div>
+          <div class="spec"><span>الصوت</span><b id="audio">—</b></div>
+          <div class="spec"><span>المدة</span><b id="duration">—</b></div>
+          <div class="spec"><span>الحجم</span><b id="sizeSpec">—</b></div>
+        </div>
+        <p id="metadataNote" class="notice">معلومات الفحص تقديرية وتعتمد على قدرة أداة التحليل والمتصفح.</p>
+      </div>
+
+      <div class="process-area">
+        <div class="section-head compact"><div><span class="step">03 / PREPARE</span><h2>تجهيز الملف</h2><p>نقل المسارات دون إعادة ترميز (Stream Copy / Remux).</p></div></div>
+        <div class="mode-row">
+          <div class="mode-info"><b>الحفاظ على الترميز الأصلي</b><span>لا يتم تغيير جودة الصورة أو معدل البت عبر إعادة الترميز.</span></div>
+          <span class="mode-badge">COPY MODE</span>
+        </div>
+        <div class="warning"><b>مهم قبل البدء</b><span>هذه العملية لا ترفع الدقة ولا تحوّل 30 إلى 60 إطاراً. توافق Dolby Vision وHDR والبيانات الوصفية يعتمد على الملف الأصلي والحاوية والمتصفح؛ لا يمكن ضمان بقائها في كل الحالات.</span></div>
+        <button id="processBtn" class="primary-btn" disabled><span class="btn-icon">✦</span> تجهيز الفيديو الآن <span class="arrow">←</span></button>
+        <div id="progressWrap" class="progress-wrap" hidden>
+          <div class="progress-label"><span id="progressText">تهيئة المعالجة...</span><b id="progressPercent">0%</b></div>
+          <div class="progress-track"><span id="progressBar"></span></div>
+          <p id="progressHint">قد يستغرق تحميل محرك المعالجة أول مرة بعض الوقت.</p>
+        </div>
+        <div id="result" class="result" hidden>
+          <div class="success-icon">✓</div>
+          <div class="result-copy"><b>تم تجهيز الملف</b><span id="resultDetails">أصبح الملف جاهزاً للحفظ.</span></div>
+          <a id="downloadBtn" class="download-btn" href="#" download="alaa-max-prepared.mp4">تنزيل الفيديو <span>↓</span></a>
+          <button id="openBtn" class="secondary-btn" type="button">فتح الملف</button>
+        </div>
+        <p id="errorBox" class="error-box" hidden></p>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <article class="mini-panel"><span class="mini-icon">◈</span><h3>معالجة على جهازك</h3><p>يُقرأ الملف من جهازك ويُعالج في المتصفح. لا توجد خدمة رفع أو تخزين سحابي ضمن هذا المشروع.</p></article>
+      <article class="mini-panel"><span class="mini-icon">◎</span><h3>دون إعادة ضغط</h3><p>وضع النسخ يحافظ على بيانات المسارات كما هي عندما تسمح الحاوية الجديدة بذلك.</p></article>
+      <article class="mini-panel"><span class="mini-icon">⌁</span><h3>فحص قبل النشر</h3><p>اعرف الدقة والترميز ومعدل الإطارات قبل تجهيز النسخة النهائية.</p></article>
+    </section>
+    <footer><span>© <span id="year"></span> ALA’A MAX STUDIO</span><span>MADE FOR CREATORS · LOCAL-FIRST</span></footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
