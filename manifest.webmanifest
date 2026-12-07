@@ -1,7 +1,7 @@
 {
-  "name": "ALA’A MAX STUDIO",
-  "short_name": "ALA’A MAX",
-  "description": "Local-first video preparation studio",
+  "name": "استوديو علاء الحلبوص",
+  "short_name": "علاء الحلبوص",
+  "description": "استوديو تجهيز الفيديو محلياً داخل المتصفح",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

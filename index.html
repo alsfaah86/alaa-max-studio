@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#08111f">
-  <meta name="description" content="ALA’A MAX STUDIO — تجهيز الفيديو محلياً قبل النشر مع الحفاظ على مسارات الصوت والفيديو دون إعادة ترميز عند التوافق.">
-  <title>ALA’A MAX STUDIO</title>
+  <meta name="description" content="استوديو علاء الحلبوص — فحص معلومات الفيديو وتنزيل نسخة مطابقة للأصل محلياً.">
+  <title>استوديو علاء الحلبوص</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
@@ -15,7 +15,7 @@
   <header class="topbar wrap">
     <a class="brand" href="./" aria-label="ALA'A MAX STUDIO">
       <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 44 40H4L24 4Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="m24 16 11 20H13l11-20Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="29" r="3" fill="currentColor"/></svg></span>
-      <span><b>ALA’A MAX</b><small>ULTIMATE VIDEO STUDIO</small></span>
+      <span><b>علاء الحلبوص</b><small>استوديو تجهيز الفيديو</small></span>
     </a>
     <div class="top-actions">
       <span class="local-pill"><i></i> معالجة محلية</span>
@@ -26,9 +26,9 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="eyebrow"><span class="eyebrow-line"></span> VIDEO PREPARATION WORKSPACE</div>
+      <div class="eyebrow"><span class="eyebrow-line"></span> مساحة تجهيز الفيديو</div>
       <h1>جهّز فيديوك.<br><em>حافظ على الأصل.</em></h1>
-      <p class="hero-copy">أداة لتجهيز ملفات الفيديو قبل رفعها إلى TikTok والمنصات الأخرى. عند توافق الحاوية والترميزات، تُنقل مسارات الفيديو والصوت دون إعادة ضغط.</p>
+      <p class="hero-copy">أداة لفحص معلومات الفيديو وتجهيز نسخة مطابقة للأصل قبل النشر. لا تُعيد ترميز الفيديو ولا تغيّر الدقة أو معدل الإطارات.</p>
       <div class="hero-tags"><span>4K READY</span><span>60 FPS</span><span>HEVC / H.264</span><span>NO SERVER UPLOAD</span></div>
     </section>
 
@@ -65,22 +65,22 @@
       </div>
 
       <div class="process-area">
-        <div class="section-head compact"><div><span class="step">03 / PREPARE</span><h2>تجهيز الملف</h2><p>نقل المسارات دون إعادة ترميز (Stream Copy / Remux).</p></div></div>
+        <div class="section-head compact"><div><span class="step">03 / PREPARE</span><h2>تجهيز الملف</h2><p>تنزيل نسخة مطابقة للملف الأصلي دون تشغيل محرك تحويل خارجي.</p></div></div>
         <div class="mode-row">
-          <div class="mode-info"><b>الحفاظ على الترميز الأصلي</b><span>لا يتم تغيير جودة الصورة أو معدل البت عبر إعادة الترميز.</span></div>
-          <span class="mode-badge">COPY MODE</span>
+          <div class="mode-info"><b>الحفاظ على الملف الأصلي</b><span>يتم تنزيل نفس الملف دون تغيير بياناته أو إعادة ضغطه.</span></div>
+          <span class="mode-badge">ORIGINAL MODE</span>
         </div>
-        <div class="warning"><b>مهم قبل البدء</b><span>هذه العملية لا ترفع الدقة ولا تحوّل 30 إلى 60 إطاراً. توافق Dolby Vision وHDR والبيانات الوصفية يعتمد على الملف الأصلي والحاوية والمتصفح؛ لا يمكن ضمان بقائها في كل الحالات.</span></div>
+        <div class="warning"><b>مهم قبل البدء</b><span>هذه الأداة لا ترفع الدقة ولا تحوّل 30 إلى 60 إطاراً ولا تعيد ترميز الفيديو. يتم تنزيل الملف الأصلي كما هو.</span></div>
         <button id="processBtn" class="primary-btn" disabled><span class="btn-icon">✦</span> تجهيز الفيديو الآن <span class="arrow">←</span></button>
         <div id="progressWrap" class="progress-wrap" hidden>
           <div class="progress-label"><span id="progressText">تهيئة المعالجة...</span><b id="progressPercent">0%</b></div>
           <div class="progress-track"><span id="progressBar"></span></div>
-          <p id="progressHint">قد يستغرق تحميل محرك المعالجة أول مرة بعض الوقت.</p>
+          <p id="progressHint">تتم قراءة معلومات الفيديو الأساسية باستخدام مشغل المتصفح.</p>
         </div>
         <div id="result" class="result" hidden>
           <div class="success-icon">✓</div>
           <div class="result-copy"><b>تم تجهيز الملف</b><span id="resultDetails">أصبح الملف جاهزاً للحفظ.</span></div>
-          <a id="downloadBtn" class="download-btn" href="#" download="alaa-max-prepared.mp4">تنزيل الفيديو <span>↓</span></a>
+          <a id="downloadBtn" class="download-btn" href="#" download="alaa-original-video">تنزيل الفيديو <span>↓</span></a>
           <button id="openBtn" class="secondary-btn" type="button">فتح الملف</button>
         </div>
         <p id="errorBox" class="error-box" hidden></p>
@@ -88,11 +88,11 @@
     </section>
 
     <section class="info-grid">
-      <article class="mini-panel"><span class="mini-icon">◈</span><h3>معالجة على جهازك</h3><p>يُقرأ الملف من جهازك ويُعالج في المتصفح. لا توجد خدمة رفع أو تخزين سحابي ضمن هذا المشروع.</p></article>
-      <article class="mini-panel"><span class="mini-icon">◎</span><h3>دون إعادة ضغط</h3><p>وضع النسخ يحافظ على بيانات المسارات كما هي عندما تسمح الحاوية الجديدة بذلك.</p></article>
-      <article class="mini-panel"><span class="mini-icon">⌁</span><h3>فحص قبل النشر</h3><p>اعرف الدقة والترميز ومعدل الإطارات قبل تجهيز النسخة النهائية.</p></article>
+      <article class="mini-panel"><span class="mini-icon">◈</span><h3>معالجة على جهازك</h3><p>يُقرأ الملف من جهازك ويُجهّز للتنزيل محلياً. لا توجد خدمة رفع أو تخزين سحابي ضمن هذا المشروع.</p></article>
+      <article class="mini-panel"><span class="mini-icon">◎</span><h3>دون إعادة ضغط</h3><p>يتم تنزيل الملف الأصلي نفسه دون إعادة ترميز أو تغيير للمسارات.</p></article>
+      <article class="mini-panel"><span class="mini-icon">⌁</span><h3>فحص قبل النشر</h3><p>اعرف أبعاد الفيديو ومدته قبل تنزيل النسخة الأصلية. قد لا يتيح المتصفح قراءة الترميز وFPS.</p></article>
     </section>
-    <footer><span>© <span id="year"></span> ALA’A MAX STUDIO</span><span>MADE FOR CREATORS · LOCAL-FIRST</span></footer>
+    <footer><span>© <span id="year"></span> استوديو علاء الحلبوص</span><span>صُنع لصنّاع المحتوى · معالجة محلية</span></footer>
   </main>
   <script type="module" src="./app.js"></script>
 </body>
