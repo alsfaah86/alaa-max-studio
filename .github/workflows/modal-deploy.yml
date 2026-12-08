@@ -21,8 +21,8 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install Modal
-        run: pip install modal
+      - - name: Install dependencies
+  run: pip install modal fastapi python-multipart
 
       - name: Deploy server
         run: modal deploy modal_app.py
